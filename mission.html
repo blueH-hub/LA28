@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Mission — Heard in LA</title>
+  <meta name="description" content="Our mission is to make LA audible to the world — uplifting authentic voices, neighborhood sounds, and stories during LA28." />
+
+  <link href="https://fonts.cdnfonts.com/css/la28-text" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F7F4EF', ink: '#0A0A0A',
+            terracotta: '#E8572A', 'terracotta-dark': '#C64216',
+            gold: '#F0A500', 'deep-blue': '#1B3F8B',
+            forest: '#2D6A4F', grape: '#6B3FA0',
+            teal: '#0D9488', 'latin-orange': '#EA7C1E',
+            pink: '#FF2C5C', 'live-green': '#22C55E',
+          },
+          fontFamily: {
+            display: ['"LA28 Display"', '"LA28 Text"', 'system-ui', 'sans-serif'],
+            sans: ['"LA28 Text"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-cream text-ink font-sans antialiased">
+
+  <!-- NAV -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white border-b border-ink/10">
+    <div class="flex items-center justify-between px-6 md:px-10 py-4">
+      <a href="index.html" class="font-display uppercase text-xl tracking-wider text-ink flex items-baseline gap-1">Heard.In.<span class="emblem-a">LA</span></a>
+      <nav class="hidden lg:flex items-center gap-10 text-sm font-bold uppercase tracking-[0.2em] text-ink">
+        <a href="map.html" class="flex items-center gap-2 hover:text-pink transition"><span class="live-dot-pink"></span> Live</a>
+        <a href="events.html" class="hover:text-pink transition">Calendar</a>
+        <a href="index.html#artists" class="hover:text-pink transition">Artists</a>
+      </nav>
+      <a href="index.html#apply" class="bg-pink text-white px-6 py-3 text-xs md:text-sm font-bold uppercase tracking-[0.2em] hover:bg-ink transition">Tune In</a>
+    </div>
+    <div class="hidden md:flex items-center justify-center gap-6 text-[11px] uppercase tracking-[0.2em] text-ink/50 py-2 border-t border-ink/5">
+      <a href="about.html" class="hover:text-ink transition">About</a>
+      <span>·</span>
+      <a href="mission.html" class="text-ink">Our Mission</a>
+      <span>·</span>
+      <a href="faq.html" class="hover:text-ink transition">FAQ</a>
+      <span>·</span>
+      <a href="press.html" class="hover:text-ink transition">Press</a>
+      <span>·</span>
+      <a href="contact.html" class="hover:text-ink transition">Contact</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative bg-ink text-white pt-36 md:pt-44 pb-20 md:pb-28 overflow-hidden">
+    <div class="absolute inset-0 grid-texture pointer-events-none"></div>
+    <div class="relative px-6 md:px-12 lg:px-20">
+      <p class="text-terracotta text-xs tracking-[0.28em] uppercase font-semibold mb-5">Our Mission</p>
+      <h1 class="font-display uppercase text-6xl md:text-[9rem] leading-[0.85]">Make LA<br/>Audible To<br/>The World.</h1>
+      <p class="mt-10 max-w-2xl text-white/70 text-lg md:text-xl leading-relaxed">
+        We uplift authentic voices, neighborhood sounds, and local stories — building an open, accessible, and lasting platform for LA music.
+      </p>
+    </div>
+  </section>
+
+  <!-- MANIFESTO QUOTE -->
+  <section class="bg-cream py-20 md:py-28">
+    <div class="px-6 md:px-12 lg:px-20 max-w-5xl">
+      <p class="text-ink/50 text-xs tracking-[0.25em] uppercase font-semibold mb-6">The Core Belief</p>
+      <blockquote class="font-display uppercase text-3xl md:text-6xl leading-[0.95]">
+        "LA is not one city.<br/>
+        <span class="text-terracotta">It is a collection of</span><br/>
+        <span class="text-terracotta">distinct cultural</span><br/>
+        <span class="text-terracotta">communities,</span><br/>
+        each with its own<br/>
+        musical identity."
+      </blockquote>
+      <p class="mt-8 text-ink/60 text-sm tracking-widest uppercase">— Heard in LA, founding statement</p>
+    </div>
+  </section>
+
+  <!-- FOUR PROBLEMS -->
+  <section class="bg-ink text-white py-20 md:py-28 relative overflow-hidden">
+    <div class="absolute inset-0 grid-texture pointer-events-none"></div>
+    <div class="relative px-6 md:px-12 lg:px-20">
+      <p class="text-terracotta text-xs tracking-[0.28em] uppercase font-semibold mb-3">What We're Solving</p>
+      <h2 class="font-display uppercase text-4xl md:text-6xl leading-none mb-14">Four Pressures<br/>On LA Music.</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <article class="border border-white/20 p-7">
+          <p class="font-display text-5xl text-terracotta leading-none mb-5">01</p>
+          <h3 class="font-display uppercase text-xl leading-tight mb-3">Venues Are Closing.</h3>
+          <p class="text-white/70 text-sm leading-relaxed">Independent stages across the city — Viper Room, Roxy, Sunset Strip clubs — are shutting down. 69% of CA indie venues operated at a loss in 2024.</p>
+        </article>
+        <article class="border border-white/20 p-7">
+          <p class="font-display text-5xl text-gold leading-none mb-5">02</p>
+          <h3 class="font-display uppercase text-xl leading-tight mb-3">Artists Get No Recognition.</h3>
+          <p class="text-white/70 text-sm leading-relaxed">Local musicians have long lacked official recognition and stable income. Streaming royalties leave them earning near-zero per play.</p>
+        </article>
+        <article class="border border-white/20 p-7">
+          <p class="font-display text-5xl leading-none mb-5" style="color:#6ea3ff;">03</p>
+          <h3 class="font-display uppercase text-xl leading-tight mb-3">The Street Scene Is Invisible.</h3>
+          <p class="text-white/70 text-sm leading-relaxed">LA's busking and neighborhood music tradition is legal but unregulated — with no official platform, no support structure, and no discovery layer.</p>
+        </article>
+        <article class="border border-white/20 p-7">
+          <p class="font-display text-5xl leading-none mb-5" style="color:#7fd1a5;">04</p>
+          <h3 class="font-display uppercase text-xl leading-tight mb-3">Authentic Voices Go Unheard.</h3>
+          <p class="text-white/70 text-sm leading-relaxed">The cultural soundtracks of Leimert Park, Boyle Heights, Koreatown and more rarely reach tourists or the world — even when the Games bring them to town.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUR PILLARS -->
+  <section class="bg-cream py-20 md:py-28">
+    <div class="px-6 md:px-12 lg:px-20">
+      <p class="text-ink/50 text-xs tracking-[0.25em] uppercase font-semibold mb-3">Our Four Pillars</p>
+      <h2 class="font-display uppercase text-4xl md:text-6xl leading-none mb-14">Heard in LA Stands For.</h2>
+
+      <div class="space-y-5">
+        <div class="bg-white border border-ink p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-3">
+            <span class="inline-block text-[10px] tracking-[0.28em] uppercase font-bold bg-terracotta text-white px-3 py-1.5 mb-4">Pillar 01</span>
+            <h3 class="font-display uppercase text-3xl md:text-4xl leading-[0.95]">Uplift<br/>Artists.</h3>
+          </div>
+          <p class="md:col-span-9 text-ink/75 text-base md:text-lg leading-relaxed">
+            Official LA28 recognition, guaranteed performance spots, real income support, and a city-wide platform. Every certified artist gets paid, promoted, and documented.
+          </p>
+        </div>
+
+        <div class="bg-white border border-ink p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-3">
+            <span class="inline-block text-[10px] tracking-[0.28em] uppercase font-bold bg-gold text-ink px-3 py-1.5 mb-4">Pillar 02</span>
+            <h3 class="font-display uppercase text-3xl md:text-4xl leading-[0.95]">Celebrate<br/>Neighborhoods.</h3>
+          </div>
+          <p class="md:col-span-9 text-ink/75 text-base md:text-lg leading-relaxed">
+            Programming is rooted in place. Korean performers play Koreatown. Mariachi returns to Mariachi Plaza. Jazz returns to Leimert Park. The sound matches the street.
+          </p>
+        </div>
+
+        <div class="bg-white border border-ink p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-3">
+            <span class="inline-block text-[10px] tracking-[0.28em] uppercase font-bold bg-deep-blue text-white px-3 py-1.5 mb-4">Pillar 03</span>
+            <h3 class="font-display uppercase text-3xl md:text-4xl leading-[0.95]">Open To<br/>Everyone.</h3>
+          </div>
+          <p class="md:col-span-9 text-ink/75 text-base md:text-lg leading-relaxed">
+            Most events are free and outdoors. Physical and financial accessibility is non-negotiable. Uplifting artists with disabilities is a core programming commitment.
+          </p>
+        </div>
+
+        <div class="bg-white border border-ink p-8 md:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-3">
+            <span class="inline-block text-[10px] tracking-[0.28em] uppercase font-bold bg-forest text-white px-3 py-1.5 mb-4">Pillar 04</span>
+            <h3 class="font-display uppercase text-3xl md:text-4xl leading-[0.95]">Lasting<br/>Impact.</h3>
+          </div>
+          <p class="md:col-span-9 text-ink/75 text-base md:text-lg leading-relaxed">
+            Beyond the summer of 2028, Heard in LA is building: a permanent artist certification program, a real-time neighborhood performance map, and the LACMA listening archive of LA music history.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIGN APPROACH -->
+  <section class="bg-ink text-white py-20 md:py-28 relative overflow-hidden">
+    <div class="absolute inset-0 grid-texture pointer-events-none"></div>
+    <div class="relative px-6 md:px-12 lg:px-20">
+      <p class="text-terracotta text-xs tracking-[0.28em] uppercase font-semibold mb-3">How We Work</p>
+      <h2 class="font-display uppercase text-4xl md:text-6xl leading-none mb-14">Empathy<br/>First.</h2>
+      <p class="max-w-2xl text-white/70 text-lg mb-14">
+        We follow a design-driven approach: inspiration through empathy, synthesis through research, ideation, and implementation. Every programming decision starts from the same question — <em class="text-white">who does this actually serve?</em>
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="border-t-2 border-terracotta pt-6">
+          <p class="text-terracotta text-[10px] tracking-[0.28em] uppercase font-bold mb-3">Step 01 · Inspiration</p>
+          <h3 class="font-display uppercase text-2xl leading-tight mb-3">Listen Before Building.</h3>
+          <p class="text-white/60 text-sm leading-relaxed">Begin in the neighborhood. What does this community already sound like — and what do artists and residents actually need?</p>
+        </div>
+        <div class="border-t-2 border-gold pt-6">
+          <p class="text-gold text-[10px] tracking-[0.28em] uppercase font-bold mb-3">Step 02 · Synthesis</p>
+          <h3 class="font-display uppercase text-2xl leading-tight mb-3">Research The Patterns.</h3>
+          <p class="text-white/60 text-sm leading-relaxed">Map venues, routes, calendars, cultures, and collaborators. Convert what we hear into shared data and shared plans.</p>
+        </div>
+        <div class="border-t-2 pt-6" style="border-color:#6ea3ff;">
+          <p class="text-[10px] tracking-[0.28em] uppercase font-bold mb-3" style="color:#6ea3ff;">Step 03 · Implementation</p>
+          <h3 class="font-display uppercase text-2xl leading-tight mb-3">Build With The Block.</h3>
+          <p class="text-white/60 text-sm leading-relaxed">Program events in partnership with community organizations. Ship the platform. Pay the artists. Open the stages.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LASTING IMPACT -->
+  <section class="bg-gold text-ink py-20 md:py-28 relative overflow-hidden">
+    <div class="relative px-6 md:px-12 lg:px-20 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <p class="text-ink/60 text-xs tracking-[0.28em] uppercase font-semibold mb-4">Beyond 2028</p>
+        <h2 class="font-display uppercase text-4xl md:text-6xl leading-[0.95]">A Legacy,<br/>Not A Summer.</h2>
+      </div>
+      <div class="space-y-5 text-ink/90 text-base md:text-lg">
+        <p class="border-l-4 border-ink pl-5">A permanent artist certification program for LA-based musicians, modeled on London's TfL Licensed Busking Scheme.</p>
+        <p class="border-l-4 border-ink pl-5">A real-time, open-source performance map that outlives the Games and continues to surface live music across the city.</p>
+        <p class="border-l-4 border-ink pl-5">The LACMA listening archive — vinyl, oral history, and neighborhood soundscapes preserved for the next generation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-ink text-white py-20 md:py-24 relative overflow-hidden">
+    <div class="absolute inset-0 grid-texture pointer-events-none"></div>
+    <div class="relative px-6 md:px-12 lg:px-20 flex flex-col md:flex-row md:items-center md:justify-between gap-10">
+      <h2 class="font-display uppercase text-4xl md:text-6xl leading-[0.95]">Get Involved.</h2>
+      <div class="flex flex-wrap gap-4">
+        <a href="index.html#apply" class="inline-flex items-center gap-3 bg-terracotta text-white px-7 py-4 text-sm font-bold uppercase tracking-[0.2em] hover:bg-terracotta-dark transition">Apply as Artist →</a>
+        <a href="contact.html" class="inline-flex items-center gap-3 border-2 border-white text-white px-7 py-4 text-sm font-bold uppercase tracking-[0.2em] hover:bg-white hover:text-ink transition">Partner With Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-ink text-white py-16 md:py-20 border-t border-white/10">
+    <div class="px-6 md:px-12 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-12">
+      <div>
+        <h3 class="font-display uppercase text-4xl md:text-5xl leading-none mb-5">Heard in LA</h3>
+        <p class="text-white/60 text-sm tracking-wide">A Cultural Olympiad Project · LA28 · 2028</p>
+      </div>
+      <div class="grid grid-cols-2 gap-x-8 gap-y-3 text-sm font-semibold uppercase tracking-[0.18em]">
+        <a href="map.html" class="hover:text-terracotta transition">Explore</a>
+        <a href="events.html" class="hover:text-terracotta transition">Events</a>
+        <a href="about.html" class="hover:text-terracotta transition">About</a>
+        <a href="mission.html" class="hover:text-terracotta transition">Our Mission</a>
+        <a href="faq.html" class="hover:text-terracotta transition">FAQ</a>
+        <a href="press.html" class="hover:text-terracotta transition">Press</a>
+        <a href="contact.html" class="hover:text-terracotta transition">Contact</a>
+      </div>
+    </div>
+    <div class="border-t border-white/15 mt-14 pt-6 px-6 md:px-12 lg:px-20">
+      <p class="text-white/40 text-xs tracking-[0.2em] uppercase">© 2028 Heard in LA · LA28 Cultural Olympiad</p>
+    </div>
+  </footer>
+
+  <script src="player.js" defer></script>
+</body>
+</html>

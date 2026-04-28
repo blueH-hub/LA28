@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heard in LA — Live Right Now · LA28 Cultural Olympiad</title>
+  <meta name="description" content="The streets of LA, on air. Live music happening right now across 12 neighborhoods during the LA28 Cultural Olympiad." />
+
+  <link href="https://fonts.cdnfonts.com/css/la28-text" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F7F4EF', ink: '#0A0A0A',
+            terracotta: '#E8572A', 'terracotta-dark': '#C64216',
+            gold: '#F0A500', 'deep-blue': '#1B3F8B',
+            forest: '#2D6A4F', grape: '#6B3FA0',
+            teal: '#0D9488', 'latin-orange': '#EA7C1E',
+            pink: '#FF2C5C', 'live-green': '#22C55E',
+          },
+          fontFamily: {
+            display: ['"LA28 Display"', '"LA28 Text"', 'system-ui', 'sans-serif'],
+            sans: ['"LA28 Text"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-cream text-ink font-sans antialiased">
+
+  <!-- ============ NAVIGATION (simplified) ============ -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white border-b border-ink/10">
+    <div class="flex items-center justify-between px-6 md:px-10 py-4">
+      <a href="index.html" class="font-display uppercase text-xl tracking-wider text-ink flex items-baseline gap-1">
+        Heard.In.<span class="emblem-a">LA</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-10 text-sm font-bold uppercase tracking-[0.2em] text-ink">
+        <a href="map.html" class="flex items-center gap-2 hover:text-pink transition">
+          <span class="live-dot-pink"></span> Live
+        </a>
+        <a href="events.html" class="hover:text-pink transition">Calendar</a>
+        <a href="index.html#artists" class="hover:text-pink transition">Artists</a>
+      </nav>
+
+      <a href="#apply" class="bg-pink text-white px-6 py-3 text-xs md:text-sm font-bold uppercase tracking-[0.2em] hover:bg-ink transition">Tune In</a>
+    </div>
+
+    <div class="hidden md:flex items-center justify-center gap-6 text-[11px] uppercase tracking-[0.2em] text-ink/50 py-2 border-t border-ink/5">
+      <a href="about.html" class="hover:text-ink transition">About</a>
+      <span>·</span>
+      <a href="mission.html" class="hover:text-ink transition">Our Mission</a>
+      <span>·</span>
+      <a href="faq.html" class="hover:text-ink transition">FAQ</a>
+      <span>·</span>
+      <a href="press.html" class="hover:text-ink transition">Press</a>
+      <span>·</span>
+      <a href="contact.html" class="hover:text-ink transition">Contact</a>
+    </div>
+  </header>
+
+  <!-- ============ SECTION 1: HERO — LIVE NOW ============ -->
+  <section class="relative bg-ink text-white overflow-hidden pt-32 md:pt-36">
+    <div class="absolute inset-0 grid-texture pointer-events-none"></div>
+    <div class="absolute inset-0 la28-stripes pointer-events-none opacity-60"></div>
+
+    <div class="relative z-10 min-h-[calc(100vh-9rem)] flex flex-col justify-between">
+      <div class="px-6 md:px-12 lg:px-20 pt-8 md:pt-10 pb-12">
+
+        <!-- Live status pill -->
+        <div class="inline-flex items-center gap-3 bg-pink/15 border border-pink px-4 py-2 mb-8">
+          <span class="live-dot-pink"></span>
+          <span class="text-pink text-[11px] tracking-[0.3em] uppercase font-bold">On Air · Right Now Across LA</span>
+        </div>
+
+        <!-- Massive headline -->
+        <h1 class="font-display uppercase leading-[0.85] tracking-tight">
+          <span class="block text-[22vw] md:text-[15vw] lg:text-[11rem] xl:text-[13rem]">Heard</span>
+          <span class="block text-[22vw] md:text-[15vw] lg:text-[11rem] xl:text-[13rem]">In <span class="emblem-a">LA</span>.</span>
+        </h1>
+
+        <p class="mt-10 md:mt-14 max-w-2xl text-base md:text-xl text-white/80 leading-relaxed">
+          The whole city is on air. <span class="text-white">Tune in to live performances</span> happening right now across 12 LA neighborhoods — from Mariachi Plaza to Leimert Park.
+        </p>
+
+        <!-- Live counters -->
+        <div class="mt-10 grid grid-cols-3 gap-4 md:gap-8 max-w-2xl">
+          <div>
+            <p class="font-display text-4xl md:text-6xl text-pink leading-none">12</p>
+            <p class="text-[10px] md:text-xs tracking-[0.22em] uppercase text-white/60 font-bold mt-2">Stages Live</p>
+          </div>
+          <div>
+            <p class="font-display text-4xl md:text-6xl text-gold leading-none">47</p>
+            <p class="text-[10px] md:text-xs tracking-[0.22em] uppercase text-white/60 font-bold mt-2">Sets Today</p>
+          </div>
+          <div>
+            <p class="font-display text-4xl md:text-6xl text-live-green leading-none">6</p>
+            <p class="text-[10px] md:text-xs tracking-[0.22em] uppercase text-white/60 font-bold mt-2">Neighborhoods Active</p>
+          </div>
+        </div>
+
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a href="map.html" class="inline-flex items-center gap-3 bg-pink text-white px-8 py-4 text-sm font-bold uppercase tracking-[0.2em] hover:bg-white hover:text-pink transition">
+            <span class="live-dot"></span>
+            Listen Live <span aria-hidden="true">→</span>
+          </a>
+          <a href="events.html" class="inline-flex items-center gap-3 border-2 border-white text-white px-8 py-4 text-sm font-bold uppercase tracking-[0.2em] hover:bg-white hover:text-ink transition">
+            Browse Calendar
+          </a>
+        </div>
+      </div>
+
+      <!-- Ticker -->
+      <div class="relative z-10 border-t border-white/10 py-6 overflow-hidden bg-ink">
+        <div class="marquee-track text-gold font-display uppercase text-2xl md:text-3xl tracking-wider">
+          <div class="flex items-center shrink-0">
+            <span class="mx-10">Leimert Park</span><span class="mx-4 text-white/30">·</span>
+            <span class="mx-10">Koreatown</span><span class="mx-4 text-white/30">·</span>
+            <span class="mx-10">Boyle Heights</span><span class="mx-4 text-white/30">·</span>
+            <span class="mx-10">Venice Beach</span><span class="mx-4 text-white/30">·</span>
+            <span class="mx-10">Compton</span><span class="mx-4 text-white/30">·</span>
+            <span class="mx-10">Silver Lake</span><span class="mx-4 text-white/30">·</span>
+            <span class="mx-10">Hollywood</span><span class="mx-4 text-white/30">·</span>
+            <span class="mx-10">Echo Park</span><span class="mx-4 text-white/30">·</span>
+            <span class="mx-10">Inglewood</span><span class="mx-4 text-white/30">·</span>
+          </div>
+          <div class="flex items-center shrink-0" aria-hidden="true">
+            <span class="mx-10">Leimert Park</span><span class="mx-4 text-white/30">·</span>
+            <span class="mx-10">Koreatown</span><span class="mx-4 text-white/30">·</span>
+            <span class="mx-10">Boyle Heights</span><span class="mx-4 text-white/30">·</span>
+            <span class="mx-10">Venice Beach</span><span class="mx-4 text-white/30">·</span>
+            <span class="mx-10">Compton</span><span class="mx-4 text-white/30">·</span>
+            <span class="mx-10">Silver Lake</span><span class="mx-4 text-white/30">·</span>
+            <span class="mx-10">Hollywood</span><span class="mx-4 text-white/30">·</span>
+            <span class="mx-10">Echo Park</span><span class="mx-4 text-white/30">·</span>
+            <span class="mx-10">Inglewood</span><span class="mx-4 text-white/30">·</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2: TUNE IN NOW (merged Happening + Don't Miss) ============ -->
+  <section class="bg-cream py-20 md:py-28">
+    <div class="px-6 md:px-12 lg:px-20">
+
+      <div class="flex items-end justify-between flex-wrap gap-6 mb-12">
+        <div>
+          <p class="text-pink text-xs tracking-[0.28em] uppercase font-bold mb-3 flex items-center gap-2">
+            <span class="live-dot-pink"></span> On Air Now
+          </p>
+          <h2 class="font-display uppercase text-5xl md:text-7xl leading-none">Tune In Now.</h2>
+          <p class="mt-6 max-w-xl text-ink/70 text-base md:text-lg">A live feed of what's happening across the city — concerts, parades, sets, sit-ins. Pick a stage and drop in.</p>
+        </div>
+        <a href="map.html" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-ink hover:text-pink transition">View All On The Map →</a>
+      </div>
+
+      <!-- Headliner row: largest live performance -->
+      <a href="map.html" class="feature-card group block relative overflow-hidden border border-ink mb-6 bg-ink text-white">
+        <div class="absolute inset-0">
+          <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1600&q=80" alt="Mariachi Plaza" class="feature-card-image w-full h-full object-cover opacity-55" />
+          <div class="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/30"></div>
+        </div>
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-6 p-8 md:p-12 min-h-[320px]">
+          <div class="md:col-span-4 flex flex-col justify-between">
+            <div class="inline-flex items-center gap-2 bg-pink text-white px-3 py-1.5 self-start">
+              <span class="live-dot"></span>
+              <span class="text-[10px] tracking-[0.28em] uppercase font-bold">Live Now</span>
+            </div>
+            <div class="mt-6">
+              <p class="text-white/60 text-[10px] tracking-[0.28em] uppercase font-bold mb-2">Boyle Heights · Mariachi</p>
+              <p class="text-white/85 text-sm">6:00 PM — 8:00 PM PT</p>
+              <div class="eq lg text-pink mt-5 h-7">
+                <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+              </div>
+            </div>
+          </div>
+          <div class="md:col-span-8 flex flex-col justify-center">
+            <h3 class="font-display uppercase text-3xl md:text-5xl leading-[0.95] mb-4">Mariachi Los Camperos · Mariachi Plaza Live</h3>
+            <p class="text-white/75 text-base md:text-lg max-w-xl">LA's legendary mariachi tradition, performing at its historic home — open to the street, free, every Sunday through August.</p>
+          </div>
+        </div>
+      </a>
+
+      <!-- Mixed grid: 6 cards (live + signature + tonight) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- Live now -->
+        <article class="event-card bg-white border border-ink relative">
+          <div class="absolute top-3 right-3 inline-flex items-center gap-1.5 bg-pink text-white px-2 py-1">
+            <span class="live-dot"></span>
+            <span class="text-[9px] tracking-[0.22em] uppercase font-bold">Live</span>
+          </div>
+          <div class="h-1.5 bg-deep-blue"></div>
+          <div class="p-7">
+            <p class="text-deep-blue text-[10px] tracking-[0.28em] uppercase font-bold mb-3">Leimert Park · Jazz</p>
+            <h3 class="font-display uppercase text-xl leading-tight mb-3">Marcus Johnson Quartet</h3>
+            <p class="text-ink/60 text-sm">7PM — 9PM · Outdoor Stage</p>
+            <div class="eq text-deep-blue mt-5 h-6">
+              <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tonight -->
+        <article class="event-card bg-white border border-ink relative">
+          <div class="absolute top-3 right-3 bg-ink text-white px-2 py-1 text-[9px] tracking-[0.22em] uppercase font-bold">Tonight</div>
+          <div class="h-1.5 bg-deep-blue"></div>
+          <div class="p-7">
+            <p class="text-deep-blue text-[10px] tracking-[0.28em] uppercase font-bold mb-3">Koreatown · K-Pop</p>
+            <h3 class="font-display uppercase text-xl leading-tight mb-3">Korean Music Night</h3>
+            <p class="text-ink/60 text-sm">7PM · 6th &amp; Western</p>
+            <p class="text-ink/40 text-[10px] tracking-[0.22em] uppercase font-bold mt-5">Doors at 6:30 PM</p>
+          </div>
+        </article>
+
+        <!-- Live now -->
+        <article class="event-card bg-white border border-ink relative">
+          <div class="absolute top-3 right-3 inline-flex items-center gap-1.5 bg-pink text-white px-2 py-1">
+            <span class="live-dot"></span>
+            <span class="text-[9px] tracking-[0.22em] uppercase font-bold">Live</span>
+          </div>
+          <div class="h-1.5 bg-forest"></div>
+          <div class="p-7">
+            <p class="text-forest text-[10px] tracking-[0.28em] uppercase font-bold mb-3">Echo Park · Indie</p>
+            <h3 class="font-display uppercase text-xl leading-tight mb-3">Tiny Desk: Local Lineup</h3>
+            <p class="text-ink/60 text-sm">5PM — 7PM · Echo Park Bandshell</p>
+            <div class="eq text-forest mt-5 h-6">
+              <span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Signature feature -->
+        <article class="event-card bg-ink text-white border border-ink relative col-span-1 md:col-span-2 lg:col-span-2">
+          <div class="absolute inset-0 opacity-40">
+            <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=1600&q=80" alt="Cultural Parade" class="w-full h-full object-cover" />
+          </div>
+          <div class="relative">
+            <div class="absolute top-3 right-3 z-10 bg-pink text-white px-2 py-1 text-[9px] tracking-[0.22em] uppercase font-bold">Signature</div>
+            <div class="h-1.5 bg-pink"></div>
+            <div class="p-7 md:p-10">
+              <p class="text-pink text-[10px] tracking-[0.28em] uppercase font-bold mb-3">Aug 12–18 · Hollywood Blvd</p>
+              <h3 class="font-display uppercase text-2xl md:text-4xl leading-[0.95] mb-3">Cultural Parade Down Hollywood Blvd</h3>
+              <p class="text-white/75 text-sm md:text-base max-w-lg">All of LA's cultures on one street — floats, live music, dancing, neighborhood representatives.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Workshop / always on -->
+        <article class="event-card bg-white border border-ink relative">
+          <div class="absolute top-3 right-3 bg-gold text-ink px-2 py-1 text-[9px] tracking-[0.22em] uppercase font-bold">Always On</div>
+          <div class="h-1.5 bg-gold"></div>
+          <div class="p-7">
+            <p class="text-gold text-[10px] tracking-[0.28em] uppercase font-bold mb-3">LACMA · Workshop</p>
+            <h3 class="font-display uppercase text-xl leading-tight mb-3">Listening Booths</h3>
+            <p class="text-ink/60 text-sm">Daily · 11AM — 8PM</p>
+            <p class="text-ink/40 text-[10px] tracking-[0.22em] uppercase font-bold mt-5">Press play. Cut your own vinyl.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3: TUNE IN BY NEIGHBORHOOD ============ -->
+  <section id="neighborhoods" class="bg-ink text-white py-20 md:py-28 relative overflow-hidden">
+    <div class="absolute inset-0 grid-texture pointer-events-none"></div>
+
+    <div class="relative px-6 md:px-12 lg:px-20">
+      <div class="mb-12 flex items-end justify-between flex-wrap gap-6">
+        <div>
+          <p class="text-pink text-xs tracking-[0.28em] uppercase font-bold mb-3">Neighborhoods</p>
+          <h2 class="font-display uppercase text-5xl md:text-7xl leading-none">Tune In By<br/>The Block.</h2>
+          <p class="mt-6 max-w-xl text-white/60 text-base md:text-lg">Every block has a frequency. Pick one and listen.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Leimert Park · LIVE -->
+        <a href="map.html" class="neighborhood-card group relative block aspect-[4/5] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&q=80" alt="Leimert Park" class="neighborhood-image absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10"></div>
+          <div class="absolute top-4 right-4 inline-flex items-center gap-1.5 bg-pink text-white px-2 py-1">
+            <span class="live-dot"></span><span class="text-[9px] tracking-[0.22em] uppercase font-bold">Live</span>
+          </div>
+          <div class="absolute inset-0 p-7 flex flex-col justify-end">
+            <p class="text-gold text-[10px] tracking-[0.28em] uppercase font-bold mb-2">Jazz &amp; Soul</p>
+            <h3 class="font-display uppercase text-3xl leading-none mb-3">Leimert Park</h3>
+            <div class="eq text-gold h-5 mb-4"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            <p class="neighborhood-cta text-sm font-bold tracking-[0.22em] uppercase text-white inline-flex items-center gap-2">▶ Tune In</p>
+          </div>
+        </a>
+
+        <!-- Koreatown -->
+        <a href="map.html" class="neighborhood-card group relative block aspect-[4/5] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1689548803178-736406ff0df0?w=800&q=80" alt="Koreatown" class="neighborhood-image absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10"></div>
+          <div class="absolute top-4 right-4 bg-ink/80 border border-white/30 text-white/80 px-2 py-1 text-[9px] tracking-[0.22em] uppercase font-bold">7PM Tonight</div>
+          <div class="absolute inset-0 p-7 flex flex-col justify-end">
+            <p class="text-[10px] tracking-[0.28em] uppercase font-bold mb-2" style="color:#6ea3ff;">K-Pop &amp; Korean Traditional</p>
+            <h3 class="font-display uppercase text-3xl leading-none mb-3">Koreatown</h3>
+            <div class="eq paused h-5 mb-4" style="color:#6ea3ff;"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            <p class="neighborhood-cta text-sm font-bold tracking-[0.22em] uppercase text-white inline-flex items-center gap-2">▶ Tune In</p>
+          </div>
+        </a>
+
+        <!-- Boyle Heights · LIVE -->
+        <a href="map.html" class="neighborhood-card group relative block aspect-[4/5] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=800&q=80" alt="Boyle Heights" class="neighborhood-image absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10"></div>
+          <div class="absolute top-4 right-4 inline-flex items-center gap-1.5 bg-pink text-white px-2 py-1">
+            <span class="live-dot"></span><span class="text-[9px] tracking-[0.22em] uppercase font-bold">Live</span>
+          </div>
+          <div class="absolute inset-0 p-7 flex flex-col justify-end">
+            <p class="text-terracotta text-[10px] tracking-[0.28em] uppercase font-bold mb-2">Mariachi &amp; Latin</p>
+            <h3 class="font-display uppercase text-3xl leading-none mb-3">Boyle Heights</h3>
+            <div class="eq text-terracotta h-5 mb-4"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            <p class="neighborhood-cta text-sm font-bold tracking-[0.22em] uppercase text-white inline-flex items-center gap-2">▶ Tune In</p>
+          </div>
+        </a>
+
+        <!-- Venice Beach -->
+        <a href="map.html" class="neighborhood-card group relative block aspect-[4/5] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80" alt="Venice Beach" class="neighborhood-image absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10"></div>
+          <div class="absolute top-4 right-4 bg-ink/80 border border-white/30 text-white/80 px-2 py-1 text-[9px] tracking-[0.22em] uppercase font-bold">9PM</div>
+          <div class="absolute inset-0 p-7 flex flex-col justify-end">
+            <p class="text-[10px] tracking-[0.28em] uppercase font-bold mb-2" style="color:#5fe2c4;">Indie &amp; Garage</p>
+            <h3 class="font-display uppercase text-3xl leading-none mb-3">Venice Beach</h3>
+            <div class="eq paused h-5 mb-4" style="color:#5fe2c4;"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            <p class="neighborhood-cta text-sm font-bold tracking-[0.22em] uppercase text-white inline-flex items-center gap-2">▶ Tune In</p>
+          </div>
+        </a>
+
+        <!-- Compton -->
+        <a href="map.html" class="neighborhood-card group relative block aspect-[4/5] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1600962815726-457c46a12681?w=800&q=80" alt="Compton" class="neighborhood-image absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10"></div>
+          <div class="absolute top-4 right-4 bg-ink/80 border border-white/30 text-white/80 px-2 py-1 text-[9px] tracking-[0.22em] uppercase font-bold">8PM Fri</div>
+          <div class="absolute inset-0 p-7 flex flex-col justify-end">
+            <p class="text-[10px] tracking-[0.28em] uppercase font-bold mb-2" style="color:#c49bff;">Hip Hop &amp; Rap</p>
+            <h3 class="font-display uppercase text-3xl leading-none mb-3">Compton</h3>
+            <div class="eq paused h-5 mb-4" style="color:#c49bff;"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            <p class="neighborhood-cta text-sm font-bold tracking-[0.22em] uppercase text-white inline-flex items-center gap-2">▶ Tune In</p>
+          </div>
+        </a>
+
+        <!-- Echo Park · LIVE -->
+        <a href="map.html" class="neighborhood-card group relative block aspect-[4/5] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&q=80" alt="Echo Park" class="neighborhood-image absolute inset-0 w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/10"></div>
+          <div class="absolute top-4 right-4 inline-flex items-center gap-1.5 bg-pink text-white px-2 py-1">
+            <span class="live-dot"></span><span class="text-[9px] tracking-[0.22em] uppercase font-bold">Live</span>
+          </div>
+          <div class="absolute inset-0 p-7 flex flex-col justify-end">
+            <p class="text-[10px] tracking-[0.28em] uppercase font-bold mb-2" style="color:#7fd1a5;">Indie Rock</p>
+            <h3 class="font-display uppercase text-3xl leading-none mb-3">Echo Park</h3>
+            <div class="eq h-5 mb-4" style="color:#7fd1a5;"><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span><span class="eq-bar"></span></div>
+            <p class="neighborhood-cta text-sm font-bold tracking-[0.22em] uppercase text-white inline-flex items-center gap-2">▶ Tune In</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 4: FOR MUSICIANS ============ -->
+  <section id="apply" class="bg-pink text-white py-20 md:py-28 relative overflow-hidden">
+    <div class="absolute inset-0 grid-texture pointer-events-none opacity-40"></div>
+    <div class="absolute inset-0 la28-stripes pointer-events-none opacity-100"></div>
+
+    <div class="relative px-6 md:px-12 lg:px-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="text-white/80 text-xs tracking-[0.28em] uppercase font-bold mb-4">For Musicians</p>
+        <h2 class="font-display uppercase text-5xl md:text-7xl leading-[0.9]">
+          Get On Air.
+        </h2>
+        <p class="mt-6 max-w-md text-white/90 text-base md:text-lg leading-relaxed">
+          Apply to broadcast on Heard in LA. Certified artists get paid, promoted, and added to the live citywide feed.
+        </p>
+      </div>
+
+      <div>
+        <ul class="space-y-5 text-lg md:text-xl font-bold">
+          <li class="flex items-start gap-4">
+            <span class="mt-1 w-6 h-6 border-2 border-white flex items-center justify-center shrink-0">✓</span>
+            <span>Official LA28 recognition</span>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="mt-1 w-6 h-6 border-2 border-white flex items-center justify-center shrink-0">✓</span>
+            <span>Guaranteed performance spots on the live feed</span>
+          </li>
+          <li class="flex items-start gap-4">
+            <span class="mt-1 w-6 h-6 border-2 border-white flex items-center justify-center shrink-0">✓</span>
+            <span>Real income · paid per set, no exposure-only gigs</span>
+          </li>
+        </ul>
+
+        <a href="contact.html" class="inline-flex items-center gap-3 mt-10 bg-white text-pink px-8 py-4 text-sm font-bold uppercase tracking-[0.2em] hover:bg-ink hover:text-white transition">
+          Apply To Perform <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-ink text-white py-16 md:py-20">
+    <div class="px-6 md:px-12 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-12">
+      <div>
+        <h3 class="font-display uppercase text-4xl md:text-5xl leading-none mb-5">Heard in <span class="emblem-a">LA</span></h3>
+        <p class="text-white/60 text-sm tracking-wide">A Cultural Olympiad Project · LA28 · 2028</p>
+        <div class="flex items-center gap-5 mt-8">
+          <a href="#" aria-label="Instagram" class="w-10 h-10 border border-white/30 flex items-center justify-center hover:bg-white hover:text-ink transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.3 2.3.4.6.2 1 .5 1.5 1s.8.9 1 1.5c.2.4.4 1.1.4 2.3.1 1.2.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.3 1.8-.4 2.3-.2.6-.5 1-1 1.5s-.9.8-1.5 1c-.4.2-1.1.4-2.3.4-1.2.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.3-2.3-.4-.6-.2-1-.5-1.5-1s-.8-.9-1-1.5c-.2-.4-.4-1.1-.4-2.3C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.3-1.8.4-2.3.2-.6.5-1 1-1.5s.9-.8 1.5-1c.4-.2 1.1-.4 2.3-.4C8.4 2.2 8.8 2.2 12 2.2m0-2.2C8.7 0 8.3 0 7.1.1 5.8.1 5 .3 4.2.6c-.8.3-1.5.8-2.2 1.4C1.4 2.7.9 3.4.6 4.2.3 5 .1 5.8.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c0 1.3.2 2.1.5 2.9.3.8.8 1.5 1.4 2.2.7.7 1.4 1.1 2.2 1.4.8.3 1.6.5 2.9.5 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c1.3 0 2.1-.2 2.9-.5.8-.3 1.5-.8 2.2-1.4.7-.7 1.1-1.4 1.4-2.2.3-.8.5-1.6.5-2.9.1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c0-1.3-.2-2.1-.5-2.9-.3-.8-.8-1.5-1.4-2.2C21.3 1.4 20.6.9 19.8.6 19 .3 18.2.1 16.9.1 15.7 0 15.3 0 12 0zm0 5.8c-3.4 0-6.2 2.8-6.2 6.2s2.8 6.2 6.2 6.2 6.2-2.8 6.2-6.2-2.8-6.2-6.2-6.2zm0 10.2c-2.2 0-4-1.8-4-4s1.8-4 4-4 4 1.8 4 4-1.8 4-4 4zm6.4-11.8c-.8 0-1.4.7-1.4 1.4 0 .8.7 1.4 1.4 1.4.8 0 1.4-.7 1.4-1.4.1-.7-.6-1.4-1.4-1.4z"/></svg>
+          </a>
+          <a href="#" aria-label="X" class="w-10 h-10 border border-white/30 flex items-center justify-center hover:bg-white hover:text-ink transition">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.9 1.2h3.6l-7.9 9.1L24 22.8h-7.3l-5.7-7.5-6.5 7.5H.8l8.5-9.7L0 1.2h7.5l5.2 6.9 6.2-6.9zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3z"/></svg>
+          </a>
+          <a href="#" aria-label="YouTube" class="w-10 h-10 border border-white/30 flex items-center justify-center hover:bg-white hover:text-ink transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.5 6.2c-.3-1-1-1.8-2-2.1C19.7 3.6 12 3.6 12 3.6s-7.7 0-9.5.5c-1 .3-1.8 1.1-2.1 2.1C0 8 0 12 0 12s0 4 .4 5.8c.3 1 1 1.8 2.1 2.1 1.8.5 9.5.5 9.5.5s7.7 0 9.5-.5c1-.3 1.8-1.1 2.1-2.1.4-1.8.4-5.8.4-5.8s0-4-.5-5.8zM9.6 15.6V8.4l6.4 3.6-6.4 3.6z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div id="artists" class="grid grid-cols-2 gap-x-8 gap-y-3 text-sm font-bold uppercase tracking-[0.18em]">
+        <a href="map.html" class="hover:text-pink transition">Live</a>
+        <a href="events.html" class="hover:text-pink transition">Calendar</a>
+        <a href="#neighborhoods" class="hover:text-pink transition">Neighborhoods</a>
+        <a href="#" class="hover:text-pink transition">Artists</a>
+        <a href="about.html" class="hover:text-pink transition">About</a>
+        <a href="mission.html" class="hover:text-pink transition">Our Mission</a>
+        <a href="faq.html" class="hover:text-pink transition">FAQ</a>
+        <a href="press.html" class="hover:text-pink transition">Press</a>
+        <a href="contact.html" class="hover:text-pink transition">Contact</a>
+      </div>
+    </div>
+
+    <div class="border-t border-white/15 mt-14 pt-6 px-6 md:px-12 lg:px-20">
+      <p class="text-white/40 text-xs tracking-[0.2em] uppercase">© 2028 Heard in LA · LA28 Cultural Olympiad</p>
+    </div>
+  </footer>
+
+  <script src="player.js" defer></script>
+</body>
+</html>

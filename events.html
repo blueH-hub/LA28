@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cultural Calendar — Heard in LA</title>
+  <meta name="description" content="Every performance. Every culture. Every corner of LA. July 14 — August 27, 2028." />
+
+  <link href="https://fonts.cdnfonts.com/css/la28-text" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F7F4EF',
+            ink: '#0A0A0A',
+            terracotta: '#E8572A',
+            'terracotta-dark': '#C64216',
+            gold: '#F0A500',
+            'deep-blue': '#1B3F8B',
+            forest: '#2D6A4F',
+            grape: '#6B3FA0',
+            teal: '#0D9488',
+            'latin-orange': '#EA7C1E',
+            pink: '#FF2C5C',
+            'live-green': '#22C55E',
+          },
+          fontFamily: {
+            display: ['"LA28 Display"', '"LA28 Text"', 'system-ui', 'sans-serif'],
+            sans: ['"LA28 Text"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-cream text-ink font-sans antialiased">
+
+  <!-- ============ NAVIGATION ============ -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white border-b border-ink/10">
+    <div class="flex items-center justify-between px-6 md:px-10 py-4">
+      <a href="index.html" class="font-display uppercase text-xl tracking-wider text-ink flex items-baseline gap-1">Heard.In.<span class="emblem-a">LA</span></a>
+
+      <nav class="hidden lg:flex items-center gap-10 text-sm font-bold uppercase tracking-[0.2em] text-ink">
+        <a href="map.html" class="flex items-center gap-2 hover:text-pink transition"><span class="live-dot-pink"></span> Live</a>
+        <a href="events.html" class="text-pink">Calendar</a>
+        <a href="index.html#artists" class="hover:text-pink transition">Artists</a>
+      </nav>
+
+      <a href="index.html#apply" class="bg-pink text-white px-6 py-3 text-xs md:text-sm font-bold uppercase tracking-[0.2em] hover:bg-ink transition">Tune In</a>
+    </div>
+
+    <div class="hidden md:flex items-center justify-center gap-6 text-[11px] uppercase tracking-[0.2em] text-ink/50 py-2 border-t border-ink/5">
+      <a href="about.html" class="hover:text-ink transition">About</a>
+      <span>·</span>
+      <a href="mission.html" class="hover:text-ink transition">Our Mission</a>
+      <span>·</span>
+      <a href="faq.html" class="hover:text-ink transition">FAQ</a>
+      <span>·</span>
+      <a href="press.html" class="hover:text-ink transition">Press</a>
+      <span>·</span>
+      <a href="contact.html" class="hover:text-ink transition">Contact</a>
+    </div>
+  </header>
+
+  <!-- ============ PAGE HEADER ============ -->
+  <section class="bg-ink text-white pt-36 md:pt-44 pb-16 md:pb-24 relative overflow-hidden">
+    <div class="absolute inset-0 grid-texture pointer-events-none"></div>
+    <div class="relative px-6 md:px-12 lg:px-20">
+      <p class="text-terracotta text-xs tracking-[0.28em] uppercase font-semibold mb-5">The Calendar</p>
+      <h1 class="font-display uppercase text-5xl md:text-8xl leading-[0.9]">Cultural<br/>Calendar</h1>
+      <p class="mt-8 max-w-2xl text-white/70 text-base md:text-xl leading-relaxed">
+        Every performance. Every culture. Every corner of LA.<br class="hidden md:block"/>
+        July 14 — August 27, 2028.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ VIEW TOGGLE + FILTERS ============ -->
+  <section class="bg-white border-b border-ink/10 sticky top-[73px] md:top-[105px] z-40">
+    <div class="px-6 md:px-12 lg:px-20 py-4">
+
+      <!-- Top row: view toggle + filter toggle -->
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex gap-2">
+          <button type="button" data-view-toggle="culture" class="view-btn px-5 py-2.5 text-xs font-bold uppercase tracking-[0.2em] border border-ink bg-terracotta text-white transition">
+            By Culture
+          </button>
+          <button type="button" data-view-toggle="date" class="view-btn px-5 py-2.5 text-xs font-bold uppercase tracking-[0.2em] border border-ink bg-white text-ink hover:bg-ink hover:text-white transition">
+            By Date
+          </button>
+        </div>
+
+        <div class="flex items-center gap-4 ml-auto">
+          <p id="result-count" class="text-[11px] uppercase tracking-[0.2em] text-ink/50 font-semibold"></p>
+          <button type="button" id="filter-toggle" class="flex items-center gap-2 px-4 py-2.5 text-xs font-bold uppercase tracking-[0.2em] border border-ink bg-white text-ink hover:bg-ink hover:text-white transition">
+            <span>Filters</span>
+            <span id="filter-indicator" class="hidden w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+            <svg id="filter-arrow" class="w-3 h-3 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible filter panel -->
+      <div id="filter-panel" class="hidden pt-4 mt-4 border-t border-ink/10 space-y-3">
+        <!-- Type Filters -->
+        <div class="flex items-center gap-3">
+          <span class="hidden md:inline text-[10px] uppercase tracking-[0.22em] text-ink/40 font-bold w-20 shrink-0">Type</span>
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 flex-1">
+            <button type="button" data-type="all" class="type-pill active px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] border border-ink bg-ink text-white whitespace-nowrap transition">All</button>
+            <button type="button" data-type="concert" class="type-pill px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] border border-ink text-ink bg-white hover:bg-ink hover:text-white whitespace-nowrap transition">Concert</button>
+            <button type="button" data-type="parade" class="type-pill px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] border border-ink text-ink bg-white hover:bg-ink hover:text-white whitespace-nowrap transition">Parade</button>
+            <button type="button" data-type="market" class="type-pill px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] border border-ink text-ink bg-white hover:bg-ink hover:text-white whitespace-nowrap transition">Market</button>
+            <button type="button" data-type="workshop" class="type-pill px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] border border-ink text-ink bg-white hover:bg-ink hover:text-white whitespace-nowrap transition">Workshop</button>
+            <button type="button" data-type="film-music" class="type-pill px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] border border-ink text-ink bg-white hover:bg-ink hover:text-white whitespace-nowrap transition">Film &amp; Music</button>
+            <button type="button" data-type="community" class="type-pill px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] border border-ink text-ink bg-white hover:bg-ink hover:text-white whitespace-nowrap transition">Community</button>
+          </div>
+        </div>
+
+        <!-- Culture Filters -->
+        <div class="flex items-center gap-3">
+          <span class="hidden md:inline text-[10px] uppercase tracking-[0.22em] text-ink/40 font-bold w-20 shrink-0">Culture</span>
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 flex-1">
+            <button type="button" data-culture="all" class="culture-pill active px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] border border-terracotta bg-terracotta text-white whitespace-nowrap transition">All Cultures</button>
+            <button type="button" data-culture="african-heritage" class="culture-pill px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] border border-ink/30 text-ink bg-white hover:border-terracotta hover:text-terracotta whitespace-nowrap transition">African Heritage</button>
+            <button type="button" data-culture="korean" class="culture-pill px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] border border-ink/30 text-ink bg-white hover:border-terracotta hover:text-terracotta whitespace-nowrap transition">Korean</button>
+            <button type="button" data-culture="latin-chicano" class="culture-pill px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] border border-ink/30 text-ink bg-white hover:border-terracotta hover:text-terracotta whitespace-nowrap transition">Latin &amp; Chicano</button>
+            <button type="button" data-culture="lgbtq" class="culture-pill px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] border border-ink/30 text-ink bg-white hover:border-terracotta hover:text-terracotta whitespace-nowrap transition">LGBTQ+</button>
+            <button type="button" data-culture="hip-hop" class="culture-pill px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] border border-ink/30 text-ink bg-white hover:border-terracotta hover:text-terracotta whitespace-nowrap transition">Hip Hop</button>
+            <button type="button" data-culture="japanese" class="culture-pill px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] border border-ink/30 text-ink bg-white hover:border-terracotta hover:text-terracotta whitespace-nowrap transition">Japanese</button>
+            <button type="button" data-culture="middle-eastern" class="culture-pill px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] border border-ink/30 text-ink bg-white hover:border-terracotta hover:text-terracotta whitespace-nowrap transition">Middle Eastern</button>
+            <button type="button" data-culture="south-asian" class="culture-pill px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] border border-ink/30 text-ink bg-white hover:border-terracotta hover:text-terracotta whitespace-nowrap transition">South Asian</button>
+            <button type="button" data-culture="indie-alt" class="culture-pill px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] border border-ink/30 text-ink bg-white hover:border-terracotta hover:text-terracotta whitespace-nowrap transition">Indie &amp; Alternative</button>
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-1">
+          <button type="button" id="filter-reset" class="text-[10px] uppercase tracking-[0.22em] text-ink/50 font-bold hover:text-terracotta transition">Reset Filters</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VIEW 1: BY CULTURE ============ -->
+  <section id="view-culture" class="bg-cream py-16 md:py-20">
+    <div class="px-6 md:px-12 lg:px-20 space-y-20">
+
+      <!-- AFRICAN HERITAGE -->
+      <div class="culture-section" data-culture="african-heritage">
+        <div class="flex items-end justify-between mb-8 border-b-2 border-gold pb-4">
+          <div>
+            <p class="text-gold text-xs tracking-[0.28em] uppercase font-bold mb-2">Accent · Gold</p>
+            <h2 class="font-display uppercase text-3xl md:text-5xl leading-none">African Heritage</h2>
+          </div>
+          <a href="#" class="hidden md:inline text-xs font-bold uppercase tracking-[0.22em] hover:text-terracotta transition">See all →</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="event-card bg-white border border-ink/80" data-type="concert" data-culture="african-heritage" data-free="free">
+            <div class="h-1.5 bg-gold"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">Leimert Park Jazz Festival</h3>
+              <p class="text-ink/60 text-sm">July 20 · Leimert Park Village</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">Free outdoor jazz performances celebrating LA's Black music history.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-gold text-ink text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Concert</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card bg-white border border-ink/80" data-type="concert" data-culture="african-heritage" data-free="free">
+            <div class="h-1.5 bg-gold"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">Juneteenth Soul Night</h3>
+              <p class="text-ink/60 text-sm">July 25 · Grand Park</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">Soul, R&amp;B and spoken word performances.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-gold text-ink text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Concert</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card bg-white border border-ink/80" data-type="community" data-culture="african-heritage" data-free="free">
+            <div class="h-1.5 bg-gold"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">Afrobeats Block Party</h3>
+              <p class="text-ink/60 text-sm">August 10 · Inglewood</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">West African rhythms meet LA street culture.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-gold text-ink text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Community</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- KOREAN & ASIAN -->
+      <div class="culture-section" data-culture="korean">
+        <div class="flex items-end justify-between mb-8 border-b-2 border-deep-blue pb-4">
+          <div>
+            <p class="text-deep-blue text-xs tracking-[0.28em] uppercase font-bold mb-2">Accent · Deep Blue</p>
+            <h2 class="font-display uppercase text-3xl md:text-5xl leading-none">Korean &amp; Asian</h2>
+          </div>
+          <a href="#" class="hidden md:inline text-xs font-bold uppercase tracking-[0.22em] hover:text-terracotta transition">See all →</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="event-card bg-white border border-ink/80" data-type="concert" data-culture="korean" data-free="free">
+            <div class="h-1.5 bg-deep-blue"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">Korean Music Night</h3>
+              <p class="text-ink/60 text-sm">Every Saturday · Koreatown</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">Traditional Gugak meets K-pop in the heart of Koreatown.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-deep-blue text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Concert</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card bg-white border border-ink/80" data-type="concert" data-culture="korean" data-free="free">
+            <div class="h-1.5 bg-deep-blue"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">KCON LA28 Special Edition</h3>
+              <p class="text-ink/60 text-sm">August 1 · Multiple Venues</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">K-pop performances across Koreatown neighborhoods.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-deep-blue text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Concert</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card bg-white border border-ink/80" data-type="community" data-culture="japanese" data-free="free">
+            <div class="h-1.5 bg-deep-blue"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">Japanese Taiko Drumming</h3>
+              <p class="text-ink/60 text-sm">July 28 · Little Tokyo</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">Traditional Japanese drumming performance.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-deep-blue text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Community</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- LATIN & CHICANO -->
+      <div class="culture-section" data-culture="latin-chicano">
+        <div class="flex items-end justify-between mb-8 border-b-2 border-terracotta pb-4">
+          <div>
+            <p class="text-terracotta text-xs tracking-[0.28em] uppercase font-bold mb-2">Accent · Terracotta</p>
+            <h2 class="font-display uppercase text-3xl md:text-5xl leading-none">Latin &amp; Chicano</h2>
+          </div>
+          <a href="#" class="hidden md:inline text-xs font-bold uppercase tracking-[0.22em] hover:text-terracotta transition">See all →</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="event-card bg-white border border-ink/80" data-type="concert" data-culture="latin-chicano" data-free="free">
+            <div class="h-1.5 bg-terracotta"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">Mariachi Plaza Live</h3>
+              <p class="text-ink/60 text-sm">Every Sunday · Boyle Heights</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">LA's legendary mariachi tradition performed at its historic home.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-terracotta text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Concert</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card bg-white border border-ink/80" data-type="community" data-culture="latin-chicano" data-free="free">
+            <div class="h-1.5 bg-terracotta"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">Cumbia &amp; Salsa Night</h3>
+              <p class="text-ink/60 text-sm">August 3 · East LA</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">Dancing and live cumbia bands in the streets of East LA.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-terracotta text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Community</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card bg-white border border-ink/80" data-type="parade" data-culture="latin-chicano" data-free="free">
+            <div class="h-1.5 bg-terracotta"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">Cultural Parade Down Hollywood Blvd</h3>
+              <p class="text-ink/60 text-sm">August 12–18 · Hollywood Boulevard</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">All of LA's cultures on one street — floats, live music, dancing.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-terracotta text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Parade</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- HIP HOP & URBAN -->
+      <div class="culture-section" data-culture="hip-hop">
+        <div class="flex items-end justify-between mb-8 border-b-2 pb-4" style="border-color:#6B3FA0">
+          <div>
+            <p class="text-xs tracking-[0.28em] uppercase font-bold mb-2" style="color:#6B3FA0">Accent · Purple</p>
+            <h2 class="font-display uppercase text-3xl md:text-5xl leading-none">Hip Hop &amp; Urban</h2>
+          </div>
+          <a href="#" class="hidden md:inline text-xs font-bold uppercase tracking-[0.22em] hover:text-terracotta transition">See all →</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="event-card bg-white border border-ink/80" data-type="concert" data-culture="hip-hop" data-free="free">
+            <div class="h-1.5 bg-grape"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">Hip Hop Open Mic</h3>
+              <p class="text-ink/60 text-sm">Every Friday · Compton</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">Original rap and spoken word from LA's next generation.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-grape text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Concert</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card bg-white border border-ink/80" data-type="community" data-culture="hip-hop" data-free="free">
+            <div class="h-1.5 bg-grape"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">Beatbox &amp; DJ Battle</h3>
+              <p class="text-ink/60 text-sm">August 5 · Leimert Park</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">LA's best beatboxers and DJs compete.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-grape text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Community</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card bg-white border border-ink/80" data-type="concert" data-culture="hip-hop" data-free="free">
+            <div class="h-1.5 bg-grape"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">Garage Band Showcase</h3>
+              <p class="text-ink/60 text-sm">Every Saturday · Venice Beach</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">Live garage bands performing by the Venice skate park.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-grape text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Concert</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- INDIE & ALTERNATIVE -->
+      <div class="culture-section" data-culture="indie-alt">
+        <div class="flex items-end justify-between mb-8 border-b-2 border-forest pb-4">
+          <div>
+            <p class="text-forest text-xs tracking-[0.28em] uppercase font-bold mb-2">Accent · Forest Green</p>
+            <h2 class="font-display uppercase text-3xl md:text-5xl leading-none">Indie &amp; Alternative</h2>
+          </div>
+          <a href="#" class="hidden md:inline text-xs font-bold uppercase tracking-[0.22em] hover:text-terracotta transition">See all →</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="event-card bg-white border border-ink/80" data-type="concert" data-culture="indie-alt" data-free="free">
+            <div class="h-1.5 bg-forest"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">Tiny Desk Concert 24/7</h3>
+              <p class="text-ink/60 text-sm">Daily · Various Locations</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">LA artists perform intimate mini sets. Tourists welcome to join and play.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Series</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card bg-white border border-ink/80" data-type="concert" data-culture="indie-alt" data-free="free">
+            <div class="h-1.5 bg-forest"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">Silver Lake Songwriter Night</h3>
+              <p class="text-ink/60 text-sm">Every Thursday · Silver Lake</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">Original songwriters perform in intimate neighborhood settings.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Concert</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card bg-white border border-ink/80" data-type="concert" data-culture="indie-alt" data-free="free">
+            <div class="h-1.5 bg-forest"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">Echo Park Rising Special Edition</h3>
+              <p class="text-ink/60 text-sm">August 15 · Echo Park</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">Annual neighborhood music festival with special Olympic edition.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Concert</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- FILM & ICONIC LA -->
+      <div class="culture-section" data-culture="indie-alt">
+        <div class="flex items-end justify-between mb-8 border-b-2 border-gold pb-4">
+          <div>
+            <p class="text-gold text-xs tracking-[0.28em] uppercase font-bold mb-2">Accent · Gold</p>
+            <h2 class="font-display uppercase text-3xl md:text-5xl leading-none">Film &amp; Iconic LA</h2>
+          </div>
+          <a href="#" class="hidden md:inline text-xs font-bold uppercase tracking-[0.22em] hover:text-terracotta transition">See all →</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="event-card bg-white border border-ink/80" data-type="film-music" data-culture="indie-alt" data-free="ticketed">
+            <div class="h-1.5 bg-gold"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">La La Land Live @ Griffith Observatory</h3>
+              <p class="text-ink/60 text-sm">September 3 · Griffith Observatory</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">The iconic LA soundtrack performed live under the stars.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-gold text-ink text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Film &amp; Music</span>
+                <span class="bg-ink text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Ticketed</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card bg-white border border-ink/80" data-type="film-music" data-culture="indie-alt" data-free="free">
+            <div class="h-1.5 bg-gold"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">Chinatown Film Music Night</h3>
+              <p class="text-ink/60 text-sm">August 8 · Chinatown</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">Live performances of classic LA film scores.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-gold text-ink text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Film &amp; Music</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- MARKETS & COMMUNITY -->
+      <div class="culture-section" data-culture="latin-chicano">
+        <div class="flex items-end justify-between mb-8 border-b-2 border-terracotta pb-4">
+          <div>
+            <p class="text-terracotta text-xs tracking-[0.28em] uppercase font-bold mb-2">Accent · Terracotta</p>
+            <h2 class="font-display uppercase text-3xl md:text-5xl leading-none">Markets &amp; Community</h2>
+          </div>
+          <a href="#" class="hidden md:inline text-xs font-bold uppercase tracking-[0.22em] hover:text-terracotta transition">See all →</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article class="event-card bg-white border border-ink/80" data-type="market" data-culture="latin-chicano" data-free="free">
+            <div class="h-1.5 bg-terracotta"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">Farmer's Market Performances</h3>
+              <p class="text-ink/60 text-sm">Every Wed &amp; Sat · Various Markets</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">Live music paired with local vendors. Thai Night Market, West Hollywood Farmers Market and more.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-terracotta text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Market</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card bg-white border border-ink/80" data-type="workshop" data-culture="latin-chicano" data-free="free">
+            <div class="h-1.5 bg-terracotta"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">Listening Booths @ LACMA</h3>
+              <p class="text-ink/60 text-sm">July–September · LACMA</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">Explore LA music history. Create your own vinyl to take home.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-terracotta text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Workshop</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card bg-white border border-ink/80" data-type="workshop" data-culture="latin-chicano" data-free="ticketed">
+            <div class="h-1.5 bg-terracotta"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">Music Tour Bus</h3>
+              <p class="text-ink/60 text-sm">Daily · Citywide</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">Learn instruments as you travel through LA neighborhoods. Expert guides included.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-terracotta text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Workshop</span>
+                <span class="bg-ink text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Ticketed</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card bg-white border border-ink/80" data-type="concert" data-culture="latin-chicano" data-free="ticketed">
+            <div class="h-1.5 bg-terracotta"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">Walt Disney Concert Hall — World Composers Night</h3>
+              <p class="text-ink/60 text-sm">August 20 · DTLA</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">Composers from every participating Olympic nation perform together.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-terracotta text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Concert</span>
+                <span class="bg-ink text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Ticketed</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="event-card bg-white border border-ink/80" data-type="community" data-culture="latin-chicano" data-free="free">
+            <div class="h-1.5 bg-terracotta"></div>
+            <div class="p-6">
+              <h3 class="font-display uppercase text-xl leading-tight mb-3">Getty x Palisades Community Concert</h3>
+              <p class="text-ink/60 text-sm">August 22 · Getty Center</p>
+              <p class="text-ink/60 text-sm mt-3 leading-relaxed">Supporting the Palisades community through music and art.</p>
+              <div class="flex items-center gap-2 mt-5">
+                <span class="bg-terracotta text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Community</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div id="no-results-culture" class="hidden text-center py-16">
+        <p class="font-display uppercase text-3xl mb-3">No Matches</p>
+        <p class="text-ink/60">Try loosening your filters.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VIEW 2: BY DATE ============ -->
+  <section id="view-date" class="hidden bg-cream py-16 md:py-20">
+    <div class="px-6 md:px-12 lg:px-20 max-w-5xl space-y-14">
+
+      <!-- JULY 14 -->
+      <div class="date-group">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="h-px flex-1 bg-ink/30"></div>
+          <div class="text-center">
+            <p class="font-display uppercase text-2xl">July 14, 2028</p>
+            <p class="text-terracotta text-[10px] tracking-[0.3em] uppercase font-bold mt-1">Opening Day</p>
+          </div>
+          <div class="h-px flex-1 bg-ink/30"></div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="timeline-card bg-white border border-ink/80 flex items-stretch" data-type="concert" data-culture="indie-alt" data-free="free">
+            <div class="bg-forest w-1.5"></div>
+            <div class="flex-1 p-5 flex flex-wrap items-center gap-4">
+              <div class="flex items-center gap-3 w-32 shrink-0">
+                <span class="w-3 h-3 rounded-full bg-forest"></span>
+                <span class="text-sm font-bold">All Day</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-display uppercase text-base leading-tight">Tiny Desk Concert 24/7 Opens</p>
+                <p class="text-ink/60 text-xs mt-1">Various Locations · <span class="italic text-ink/50">Recurring daily</span></p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Indie</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-card bg-white border border-ink/80 flex items-stretch" data-type="workshop" data-culture="latin-chicano" data-free="free">
+            <div class="bg-terracotta w-1.5"></div>
+            <div class="flex-1 p-5 flex flex-wrap items-center gap-4">
+              <div class="flex items-center gap-3 w-32 shrink-0">
+                <span class="w-3 h-3 rounded-full bg-terracotta"></span>
+                <span class="text-sm font-bold">All Day</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-display uppercase text-base leading-tight">Listening Booths @ LACMA</p>
+                <p class="text-ink/60 text-xs mt-1">LACMA · <span class="italic text-ink/50">Through September</span></p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="bg-terracotta text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Workshop</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JULY 20 -->
+      <div class="date-group">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="h-px flex-1 bg-ink/30"></div>
+          <p class="font-display uppercase text-2xl">July 20</p>
+          <div class="h-px flex-1 bg-ink/30"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="timeline-card bg-white border border-ink/80 flex items-stretch" data-type="concert" data-culture="african-heritage" data-free="free">
+            <div class="bg-gold w-1.5"></div>
+            <div class="flex-1 p-5 flex flex-wrap items-center gap-4">
+              <div class="flex items-center gap-3 w-32 shrink-0">
+                <span class="w-3 h-3 rounded-full bg-gold"></span>
+                <span class="text-sm font-bold">All Day</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-display uppercase text-base leading-tight">Leimert Park Jazz Festival</p>
+                <p class="text-ink/60 text-xs mt-1">Leimert Park Village</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="bg-gold text-ink text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">African Heritage</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JULY 25 -->
+      <div class="date-group">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="h-px flex-1 bg-ink/30"></div>
+          <p class="font-display uppercase text-2xl">July 25</p>
+          <div class="h-px flex-1 bg-ink/30"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="timeline-card bg-white border border-ink/80 flex items-stretch" data-type="concert" data-culture="african-heritage" data-free="free">
+            <div class="bg-gold w-1.5"></div>
+            <div class="flex-1 p-5 flex flex-wrap items-center gap-4">
+              <div class="flex items-center gap-3 w-32 shrink-0">
+                <span class="w-3 h-3 rounded-full bg-gold"></span>
+                <span class="text-sm font-bold">7PM</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-display uppercase text-base leading-tight">Juneteenth Soul Night</p>
+                <p class="text-ink/60 text-xs mt-1">Grand Park</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="bg-gold text-ink text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">African Heritage</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- JULY 28 -->
+      <div class="date-group">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="h-px flex-1 bg-ink/30"></div>
+          <p class="font-display uppercase text-2xl">July 28</p>
+          <div class="h-px flex-1 bg-ink/30"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="timeline-card bg-white border border-ink/80 flex items-stretch" data-type="community" data-culture="japanese" data-free="free">
+            <div class="bg-deep-blue w-1.5"></div>
+            <div class="flex-1 p-5 flex flex-wrap items-center gap-4">
+              <div class="flex items-center gap-3 w-32 shrink-0">
+                <span class="w-3 h-3 rounded-full bg-deep-blue"></span>
+                <span class="text-sm font-bold">7PM</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-display uppercase text-base leading-tight">Japanese Taiko Drumming</p>
+                <p class="text-ink/60 text-xs mt-1">Little Tokyo</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="bg-deep-blue text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Japanese</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUG 1 -->
+      <div class="date-group">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="h-px flex-1 bg-ink/30"></div>
+          <p class="font-display uppercase text-2xl">August 1</p>
+          <div class="h-px flex-1 bg-ink/30"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="timeline-card bg-white border border-ink/80 flex items-stretch" data-type="concert" data-culture="korean" data-free="free">
+            <div class="bg-deep-blue w-1.5"></div>
+            <div class="flex-1 p-5 flex flex-wrap items-center gap-4">
+              <div class="flex items-center gap-3 w-32 shrink-0">
+                <span class="w-3 h-3 rounded-full bg-deep-blue"></span>
+                <span class="text-sm font-bold">6PM</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-display uppercase text-base leading-tight">KCON LA28 Special Edition</p>
+                <p class="text-ink/60 text-xs mt-1">Multiple Venues · Koreatown</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="bg-deep-blue text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Korean</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUG 3 -->
+      <div class="date-group">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="h-px flex-1 bg-ink/30"></div>
+          <p class="font-display uppercase text-2xl">August 3</p>
+          <div class="h-px flex-1 bg-ink/30"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="timeline-card bg-white border border-ink/80 flex items-stretch" data-type="community" data-culture="latin-chicano" data-free="free">
+            <div class="bg-terracotta w-1.5"></div>
+            <div class="flex-1 p-5 flex flex-wrap items-center gap-4">
+              <div class="flex items-center gap-3 w-32 shrink-0">
+                <span class="w-3 h-3 rounded-full bg-terracotta"></span>
+                <span class="text-sm font-bold">8PM</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-display uppercase text-base leading-tight">Cumbia &amp; Salsa Night</p>
+                <p class="text-ink/60 text-xs mt-1">East LA</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="bg-terracotta text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Latin</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUG 5 -->
+      <div class="date-group">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="h-px flex-1 bg-ink/30"></div>
+          <p class="font-display uppercase text-2xl">August 5</p>
+          <div class="h-px flex-1 bg-ink/30"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="timeline-card bg-white border border-ink/80 flex items-stretch" data-type="community" data-culture="hip-hop" data-free="free">
+            <div class="bg-grape w-1.5"></div>
+            <div class="flex-1 p-5 flex flex-wrap items-center gap-4">
+              <div class="flex items-center gap-3 w-32 shrink-0">
+                <span class="w-3 h-3 rounded-full bg-grape"></span>
+                <span class="text-sm font-bold">7PM</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-display uppercase text-base leading-tight">Beatbox &amp; DJ Battle</p>
+                <p class="text-ink/60 text-xs mt-1">Leimert Park</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="bg-grape text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Hip Hop</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUG 8 -->
+      <div class="date-group">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="h-px flex-1 bg-ink/30"></div>
+          <p class="font-display uppercase text-2xl">August 8</p>
+          <div class="h-px flex-1 bg-ink/30"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="timeline-card bg-white border border-ink/80 flex items-stretch" data-type="film-music" data-culture="indie-alt" data-free="free">
+            <div class="bg-gold w-1.5"></div>
+            <div class="flex-1 p-5 flex flex-wrap items-center gap-4">
+              <div class="flex items-center gap-3 w-32 shrink-0">
+                <span class="w-3 h-3 rounded-full bg-gold"></span>
+                <span class="text-sm font-bold">8PM</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-display uppercase text-base leading-tight">Chinatown Film Music Night</p>
+                <p class="text-ink/60 text-xs mt-1">Chinatown</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="bg-gold text-ink text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Film</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUG 10 -->
+      <div class="date-group">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="h-px flex-1 bg-ink/30"></div>
+          <p class="font-display uppercase text-2xl">August 10</p>
+          <div class="h-px flex-1 bg-ink/30"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="timeline-card bg-white border border-ink/80 flex items-stretch" data-type="community" data-culture="african-heritage" data-free="free">
+            <div class="bg-gold w-1.5"></div>
+            <div class="flex-1 p-5 flex flex-wrap items-center gap-4">
+              <div class="flex items-center gap-3 w-32 shrink-0">
+                <span class="w-3 h-3 rounded-full bg-gold"></span>
+                <span class="text-sm font-bold">6PM</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-display uppercase text-base leading-tight">Afrobeats Block Party</p>
+                <p class="text-ink/60 text-xs mt-1">Inglewood</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="bg-gold text-ink text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">African Heritage</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUG 12–18 -->
+      <div class="date-group">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="h-px flex-1 bg-terracotta/60"></div>
+          <div class="text-center">
+            <p class="font-display uppercase text-2xl">August 12–18</p>
+            <p class="text-terracotta text-[10px] tracking-[0.3em] uppercase font-bold mt-1">Signature Week</p>
+          </div>
+          <div class="h-px flex-1 bg-terracotta/60"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="timeline-card bg-white border border-ink/80 flex items-stretch" data-type="parade" data-culture="latin-chicano" data-free="free">
+            <div class="bg-terracotta w-1.5"></div>
+            <div class="flex-1 p-5 flex flex-wrap items-center gap-4">
+              <div class="flex items-center gap-3 w-32 shrink-0">
+                <span class="w-3 h-3 rounded-full bg-terracotta"></span>
+                <span class="text-sm font-bold">Daily</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-display uppercase text-base leading-tight">Cultural Parade Down Hollywood Blvd</p>
+                <p class="text-ink/60 text-xs mt-1">Hollywood Boulevard</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="bg-terracotta text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Parade</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUG 15 -->
+      <div class="date-group">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="h-px flex-1 bg-ink/30"></div>
+          <p class="font-display uppercase text-2xl">August 15</p>
+          <div class="h-px flex-1 bg-ink/30"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="timeline-card bg-white border border-ink/80 flex items-stretch" data-type="concert" data-culture="indie-alt" data-free="free">
+            <div class="bg-forest w-1.5"></div>
+            <div class="flex-1 p-5 flex flex-wrap items-center gap-4">
+              <div class="flex items-center gap-3 w-32 shrink-0">
+                <span class="w-3 h-3 rounded-full bg-forest"></span>
+                <span class="text-sm font-bold">5PM</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-display uppercase text-base leading-tight">Echo Park Rising Special Edition</p>
+                <p class="text-ink/60 text-xs mt-1">Echo Park</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Indie</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUG 20 -->
+      <div class="date-group">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="h-px flex-1 bg-ink/30"></div>
+          <p class="font-display uppercase text-2xl">August 20</p>
+          <div class="h-px flex-1 bg-ink/30"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="timeline-card bg-white border border-ink/80 flex items-stretch" data-type="concert" data-culture="indie-alt" data-free="ticketed">
+            <div class="bg-deep-blue w-1.5"></div>
+            <div class="flex-1 p-5 flex flex-wrap items-center gap-4">
+              <div class="flex items-center gap-3 w-32 shrink-0">
+                <span class="w-3 h-3 rounded-full bg-deep-blue"></span>
+                <span class="text-sm font-bold">8PM</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-display uppercase text-base leading-tight">Walt Disney Concert Hall — World Composers</p>
+                <p class="text-ink/60 text-xs mt-1">DTLA</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="bg-deep-blue text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Concert</span>
+                <span class="bg-ink text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Ticketed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUG 22 -->
+      <div class="date-group">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="h-px flex-1 bg-ink/30"></div>
+          <p class="font-display uppercase text-2xl">August 22</p>
+          <div class="h-px flex-1 bg-ink/30"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="timeline-card bg-white border border-ink/80 flex items-stretch" data-type="community" data-culture="indie-alt" data-free="free">
+            <div class="bg-terracotta w-1.5"></div>
+            <div class="flex-1 p-5 flex flex-wrap items-center gap-4">
+              <div class="flex items-center gap-3 w-32 shrink-0">
+                <span class="w-3 h-3 rounded-full bg-terracotta"></span>
+                <span class="text-sm font-bold">4PM</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-display uppercase text-base leading-tight">Getty x Palisades Community Concert</p>
+                <p class="text-ink/60 text-xs mt-1">Getty Center</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="bg-terracotta text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Community</span>
+                <span class="bg-forest text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEP 3 -->
+      <div class="date-group">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="h-px flex-1 bg-gold"></div>
+          <div class="text-center">
+            <p class="font-display uppercase text-2xl">September 3</p>
+            <p class="text-gold text-[10px] tracking-[0.3em] uppercase font-bold mt-1">Closing Encore</p>
+          </div>
+          <div class="h-px flex-1 bg-gold"></div>
+        </div>
+        <div class="space-y-3">
+          <div class="timeline-card bg-white border border-ink/80 flex items-stretch" data-type="film-music" data-culture="indie-alt" data-free="ticketed">
+            <div class="bg-gold w-1.5"></div>
+            <div class="flex-1 p-5 flex flex-wrap items-center gap-4">
+              <div class="flex items-center gap-3 w-32 shrink-0">
+                <span class="w-3 h-3 rounded-full bg-gold"></span>
+                <span class="text-sm font-bold">8PM</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <p class="font-display uppercase text-base leading-tight">La La Land Live @ Griffith Observatory</p>
+                <p class="text-ink/60 text-xs mt-1">Griffith Observatory</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="bg-gold text-ink text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Film</span>
+                <span class="bg-ink text-white text-[9px] font-bold tracking-[0.18em] uppercase px-2.5 py-1">Ticketed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="no-results-date" class="hidden text-center py-16">
+        <p class="font-display uppercase text-3xl mb-3">No Matches</p>
+        <p class="text-ink/60">Try loosening your filters.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-ink text-white py-16 md:py-20">
+    <div class="px-6 md:px-12 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-12">
+      <div>
+        <h3 class="font-display uppercase text-4xl md:text-5xl leading-none mb-5">Heard in LA</h3>
+        <p class="text-white/60 text-sm tracking-wide">A Cultural Olympiad Project · LA28 · 2028</p>
+      </div>
+      <div class="grid grid-cols-2 gap-x-8 gap-y-3 text-sm font-semibold uppercase tracking-[0.18em]">
+        <a href="map.html" class="hover:text-terracotta transition">Explore</a>
+        <a href="events.html" class="hover:text-terracotta transition">Events</a>
+        <a href="index.html#neighborhoods" class="hover:text-terracotta transition">Neighborhoods</a>
+        <a href="about.html" class="hover:text-terracotta transition">About</a>
+        <a href="mission.html" class="hover:text-terracotta transition">Our Mission</a>
+        <a href="faq.html" class="hover:text-terracotta transition">FAQ</a>
+        <a href="press.html" class="hover:text-terracotta transition">Press</a>
+        <a href="contact.html" class="hover:text-terracotta transition">Contact</a>
+      </div>
+    </div>
+    <div class="border-t border-white/15 mt-14 pt-6 px-6 md:px-12 lg:px-20">
+      <p class="text-white/40 text-xs tracking-[0.2em] uppercase">© 2028 Heard in LA · LA28 Cultural Olympiad</p>
+    </div>
+  </footer>
+
+  <!-- ============ SCRIPT ============ -->
+  <script>
+    (function () {
+      const state = { view: 'culture', type: 'all', culture: 'all', filtersOpen: false };
+
+      const viewCulture = document.getElementById('view-culture');
+      const viewDate = document.getElementById('view-date');
+      const noResultsCulture = document.getElementById('no-results-culture');
+      const noResultsDate = document.getElementById('no-results-date');
+      const resultCount = document.getElementById('result-count');
+      const filterToggle = document.getElementById('filter-toggle');
+      const filterPanel = document.getElementById('filter-panel');
+      const filterArrow = document.getElementById('filter-arrow');
+      const filterIndicator = document.getElementById('filter-indicator');
+      const filterReset = document.getElementById('filter-reset');
+
+      function setViewToggleStyles() {
+        document.querySelectorAll('[data-view-toggle]').forEach((btn) => {
+          const active = btn.dataset.viewToggle === state.view;
+          btn.classList.toggle('bg-terracotta', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('bg-white', !active);
+          btn.classList.toggle('text-ink', !active);
+        });
+      }
+
+      function setPillStyles() {
+        document.querySelectorAll('.type-pill').forEach((btn) => {
+          const active = btn.dataset.type === state.type;
+          btn.classList.toggle('bg-ink', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('bg-white', !active);
+          btn.classList.toggle('text-ink', !active);
+        });
+        document.querySelectorAll('.culture-pill').forEach((btn) => {
+          const active = btn.dataset.culture === state.culture;
+          btn.classList.toggle('bg-terracotta', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('border-terracotta', active);
+          btn.classList.toggle('bg-white', !active);
+          btn.classList.toggle('text-ink', !active);
+          btn.classList.toggle('border-ink/30', !active);
+        });
+      }
+
+      function updateFilterIndicator() {
+        const hasActive = state.type !== 'all' || state.culture !== 'all';
+        filterIndicator.classList.toggle('hidden', !hasActive);
+      }
+
+      function setFilterPanelOpen(open) {
+        state.filtersOpen = open;
+        filterPanel.classList.toggle('hidden', !open);
+        filterArrow.style.transform = open ? 'rotate(180deg)' : '';
+      }
+
+      function applyFilters() {
+        const allCards = document.querySelectorAll('.event-card, .timeline-card');
+        allCards.forEach((card) => {
+          const typeMatch = state.type === 'all' || card.dataset.type === state.type;
+          const cultureMatch = state.culture === 'all' || card.dataset.culture === state.culture;
+          card.style.display = (typeMatch && cultureMatch) ? '' : 'none';
+        });
+
+        document.querySelectorAll('.culture-section').forEach((section) => {
+          const cards = section.querySelectorAll('.event-card');
+          const anyVisible = Array.from(cards).some((c) => c.style.display !== 'none');
+          section.style.display = anyVisible ? '' : 'none';
+        });
+        document.querySelectorAll('.date-group').forEach((group) => {
+          const cards = group.querySelectorAll('.timeline-card');
+          const anyVisible = Array.from(cards).some((c) => c.style.display !== 'none');
+          group.style.display = anyVisible ? '' : 'none';
+        });
+
+        const activeView = state.view === 'culture' ? viewCulture : viewDate;
+        const activeCards = activeView.querySelectorAll(state.view === 'culture' ? '.event-card' : '.timeline-card');
+        const activeVisible = Array.from(activeCards).filter((c) => c.style.display !== 'none').length;
+
+        resultCount.textContent = activeVisible + (activeVisible === 1 ? ' event' : ' events');
+
+        noResultsCulture.classList.toggle('hidden', !(state.view === 'culture' && activeVisible === 0));
+        noResultsDate.classList.toggle('hidden', !(state.view === 'date' && activeVisible === 0));
+
+        updateFilterIndicator();
+      }
+
+      function switchView(next) {
+        state.view = next;
+        viewCulture.classList.toggle('hidden', next !== 'culture');
+        viewDate.classList.toggle('hidden', next !== 'date');
+        setViewToggleStyles();
+        applyFilters();
+      }
+
+      document.querySelectorAll('[data-view-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => switchView(btn.dataset.viewToggle));
+      });
+      document.querySelectorAll('.type-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.type = btn.dataset.type;
+          setPillStyles();
+          applyFilters();
+        });
+      });
+      document.querySelectorAll('.culture-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.culture = btn.dataset.culture;
+          setPillStyles();
+          applyFilters();
+        });
+      });
+
+      filterToggle.addEventListener('click', () => {
+        setFilterPanelOpen(!state.filtersOpen);
+      });
+
+      filterReset.addEventListener('click', () => {
+        state.type = 'all';
+        state.culture = 'all';
+        setPillStyles();
+        applyFilters();
+      });
+
+      setViewToggleStyles();
+      setPillStyles();
+      setFilterPanelOpen(false);
+      applyFilters();
+    })();
+  </script>
+  <script src="player.js" defer></script>
+</body>
+</html>

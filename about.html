@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Heard in LA</title>
+  <meta name="description" content="Heard in LA is a Cultural Olympiad music platform celebrating the authentic, multilayered sound of Los Angeles during LA28." />
+
+  <link href="https://fonts.cdnfonts.com/css/la28-text" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F7F4EF', ink: '#0A0A0A',
+            terracotta: '#E8572A', 'terracotta-dark': '#C64216',
+            gold: '#F0A500', 'deep-blue': '#1B3F8B',
+            forest: '#2D6A4F', grape: '#6B3FA0',
+            teal: '#0D9488', 'latin-orange': '#EA7C1E',
+            pink: '#FF2C5C', 'live-green': '#22C55E',
+          },
+          fontFamily: {
+            display: ['"LA28 Display"', '"LA28 Text"', 'system-ui', 'sans-serif'],
+            sans: ['"LA28 Text"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-cream text-ink font-sans antialiased">
+
+  <!-- NAV -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white border-b border-ink/10">
+    <div class="flex items-center justify-between px-6 md:px-10 py-4">
+      <a href="index.html" class="font-display uppercase text-xl tracking-wider text-ink flex items-baseline gap-1">Heard.In.<span class="emblem-a">LA</span></a>
+      <nav class="hidden lg:flex items-center gap-10 text-sm font-bold uppercase tracking-[0.2em] text-ink">
+        <a href="map.html" class="flex items-center gap-2 hover:text-pink transition"><span class="live-dot-pink"></span> Live</a>
+        <a href="events.html" class="hover:text-pink transition">Calendar</a>
+        <a href="index.html#artists" class="hover:text-pink transition">Artists</a>
+      </nav>
+      <a href="index.html#apply" class="bg-pink text-white px-6 py-3 text-xs md:text-sm font-bold uppercase tracking-[0.2em] hover:bg-ink transition">Tune In</a>
+    </div>
+    <div class="hidden md:flex items-center justify-center gap-6 text-[11px] uppercase tracking-[0.2em] text-ink/50 py-2 border-t border-ink/5">
+      <a href="about.html" class="text-ink">About</a>
+      <span>·</span>
+      <a href="mission.html" class="hover:text-ink transition">Our Mission</a>
+      <span>·</span>
+      <a href="faq.html" class="hover:text-ink transition">FAQ</a>
+      <span>·</span>
+      <a href="press.html" class="hover:text-ink transition">Press</a>
+      <span>·</span>
+      <a href="contact.html" class="hover:text-ink transition">Contact</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative bg-ink text-white pt-36 md:pt-44 pb-20 md:pb-28 overflow-hidden">
+    <div class="absolute inset-0 grid-texture pointer-events-none"></div>
+    <div class="relative px-6 md:px-12 lg:px-20">
+      <p class="text-terracotta text-xs tracking-[0.28em] uppercase font-semibold mb-5">About the Platform</p>
+      <h1 class="font-display uppercase text-6xl md:text-[9rem] leading-[0.85]">The Sound<br/>of Every<br/>Block.</h1>
+      <p class="mt-10 max-w-2xl text-white/70 text-lg md:text-xl leading-relaxed">
+        Heard in LA is the official street music platform of the LA28 Cultural Olympiad — turning the whole city into a free, open stage during the 2028 Games.
+      </p>
+    </div>
+  </section>
+
+  <!-- THE STORY -->
+  <section class="bg-cream py-20 md:py-28">
+    <div class="px-6 md:px-12 lg:px-20 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-4">
+        <p class="text-ink/50 text-xs tracking-[0.25em] uppercase font-semibold mb-3">The Story</p>
+        <h2 class="font-display uppercase text-4xl md:text-5xl leading-none">Built From<br/>The Streets.</h2>
+      </div>
+      <div class="lg:col-span-8 space-y-6 text-ink/80 text-base md:text-lg leading-relaxed">
+        <p>
+          Los Angeles is home to one of the world's most important music ecosystems — but it is under serious pressure. Over the past decade, live music events in the city dropped by <span class="font-bold text-ink">20%</span>. In 2024, <span class="font-bold text-ink">69% of California's independent venues</span> operated at a loss. Iconic stages like the Viper Room and Roxy have closed or are closing their doors.
+        </p>
+        <p>
+          At the same time, independent musicians face shrinking performance opportunities, near-zero streaming income, and rising living costs that are pushing them out of the city entirely. The street music scene — while legally permitted — remains completely unregulated, with no official support structure.
+        </p>
+        <p class="font-display uppercase text-2xl md:text-3xl leading-tight text-ink">
+          We believe the Cultural Olympiad is the moment to change that.
+        </p>
+        <p>
+          Heard in LA is an open platform that gives local musicians official recognition, guaranteed performance spots across 12 cultural districts, and a real income during the Games period — while helping residents and visitors discover the authentic sound of every neighborhood.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BY THE NUMBERS -->
+  <section class="bg-ink text-white py-20 md:py-28 relative overflow-hidden">
+    <div class="absolute inset-0 grid-texture pointer-events-none"></div>
+    <div class="relative px-6 md:px-12 lg:px-20">
+      <p class="text-terracotta text-xs tracking-[0.28em] uppercase font-semibold mb-3">By the Numbers</p>
+      <h2 class="font-display uppercase text-4xl md:text-6xl leading-none mb-14">A City At Full Volume.</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="border-t-2 border-terracotta pt-6">
+          <p class="font-display text-5xl md:text-6xl leading-none mb-3 text-terracotta">12</p>
+          <p class="text-[11px] tracking-[0.22em] uppercase font-bold mb-2">Cultural Districts</p>
+          <p class="text-white/60 text-sm leading-relaxed">Officially recognized neighborhoods activated as open stages — from Leimert Park to Little Tokyo.</p>
+        </div>
+        <div class="border-t-2 border-gold pt-6">
+          <p class="font-display text-5xl md:text-6xl leading-none mb-3 text-gold">45<span class="text-3xl align-super">days</span></p>
+          <p class="text-[11px] tracking-[0.22em] uppercase font-bold mb-2">Continuous Programming</p>
+          <p class="text-white/60 text-sm leading-relaxed">July 14 — August 27, 2028. The Cultural Olympiad runs without a break across both Games periods.</p>
+        </div>
+        <div class="border-t-2 border-deep-blue pt-6" style="border-color:#6ea3ff;">
+          <p class="font-display text-5xl md:text-6xl leading-none mb-3" style="color:#6ea3ff;">500+</p>
+          <p class="text-[11px] tracking-[0.22em] uppercase font-bold mb-2">Local Artists</p>
+          <p class="text-white/60 text-sm leading-relaxed">Certified through an open application process — paid performance opportunities during the Games.</p>
+        </div>
+        <div class="border-t-2 border-forest pt-6">
+          <p class="font-display text-5xl md:text-6xl leading-none mb-3 text-forest" style="color:#7fd1a5;">100%</p>
+          <p class="text-[11px] tracking-[0.22em] uppercase font-bold mb-2">Free &amp; Accessible</p>
+          <p class="text-white/60 text-sm leading-relaxed">Most Heard in LA events are free and outdoors. Financial and physical accessibility is a core design principle.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 CULTURAL DISTRICTS -->
+  <section class="bg-cream py-20 md:py-28">
+    <div class="px-6 md:px-12 lg:px-20">
+      <p class="text-ink/50 text-xs tracking-[0.25em] uppercase font-semibold mb-3">The Ecosystem</p>
+      <h2 class="font-display uppercase text-4xl md:text-6xl leading-none mb-4">12 Cultural<br/>Districts.</h2>
+      <p class="max-w-2xl text-ink/70 text-base md:text-lg mb-12">
+        LA is not one city. It is a collection of distinct cultural communities, each with its own musical identity.
+      </p>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+        <div class="bg-white border border-ink p-5">
+          <p class="font-display uppercase text-base leading-tight">Leimert Park</p>
+          <p class="text-gold text-[10px] tracking-[0.22em] uppercase font-bold mt-2">Jazz &amp; Soul</p>
+        </div>
+        <div class="bg-white border border-ink p-5">
+          <p class="font-display uppercase text-base leading-tight">Boyle Heights</p>
+          <p class="text-terracotta text-[10px] tracking-[0.22em] uppercase font-bold mt-2">Mariachi &amp; Latin</p>
+        </div>
+        <div class="bg-white border border-ink p-5">
+          <p class="font-display uppercase text-base leading-tight">Koreatown</p>
+          <p class="text-deep-blue text-[10px] tracking-[0.22em] uppercase font-bold mt-2">K-Pop &amp; Traditional</p>
+        </div>
+        <div class="bg-white border border-ink p-5">
+          <p class="font-display uppercase text-base leading-tight">Little Tokyo</p>
+          <p class="text-deep-blue text-[10px] tracking-[0.22em] uppercase font-bold mt-2">Japanese</p>
+        </div>
+        <div class="bg-white border border-ink p-5">
+          <p class="font-display uppercase text-base leading-tight">Little Ethiopia</p>
+          <p class="text-gold text-[10px] tracking-[0.22em] uppercase font-bold mt-2">East African</p>
+        </div>
+        <div class="bg-white border border-ink p-5">
+          <p class="font-display uppercase text-base leading-tight">Thai Town</p>
+          <p class="text-terracotta text-[10px] tracking-[0.22em] uppercase font-bold mt-2">Southeast Asian</p>
+        </div>
+        <div class="bg-white border border-ink p-5">
+          <p class="font-display uppercase text-base leading-tight">Historic Filipinotown</p>
+          <p class="text-gold text-[10px] tracking-[0.22em] uppercase font-bold mt-2">Filipino</p>
+        </div>
+        <div class="bg-white border border-ink p-5">
+          <p class="font-display uppercase text-base leading-tight">Chinatown</p>
+          <p class="text-terracotta text-[10px] tracking-[0.22em] uppercase font-bold mt-2">Chinese Heritage</p>
+        </div>
+        <div class="bg-white border border-ink p-5">
+          <p class="font-display uppercase text-base leading-tight">Compton</p>
+          <p class="text-[10px] tracking-[0.22em] uppercase font-bold mt-2" style="color:#6B3FA0">Hip Hop &amp; Rap</p>
+        </div>
+        <div class="bg-white border border-ink p-5">
+          <p class="font-display uppercase text-base leading-tight">Venice Beach</p>
+          <p class="text-forest text-[10px] tracking-[0.22em] uppercase font-bold mt-2">Indie &amp; Garage</p>
+        </div>
+        <div class="bg-white border border-ink p-5">
+          <p class="font-display uppercase text-base leading-tight">Silver Lake</p>
+          <p class="text-forest text-[10px] tracking-[0.22em] uppercase font-bold mt-2">Indie Rock</p>
+        </div>
+        <div class="bg-white border border-ink p-5">
+          <p class="font-display uppercase text-base leading-tight">Echo Park</p>
+          <p class="text-forest text-[10px] tracking-[0.22em] uppercase font-bold mt-2">Indie &amp; Songwriter</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="bg-white py-20 md:py-28">
+    <div class="px-6 md:px-12 lg:px-20">
+      <p class="text-ink/50 text-xs tracking-[0.25em] uppercase font-semibold mb-3">The Team</p>
+      <h2 class="font-display uppercase text-4xl md:text-6xl leading-none mb-4">Curated By<br/>USC COMM440.</h2>
+      <p class="max-w-2xl text-ink/70 text-base md:text-lg mb-12">
+        Heard in LA is a proposal developed by students at USC's Annenberg School for Communication &amp; Journalism as part of COMM440, in direct response to a brief from the LA28 Cultural Olympiad leadership.
+      </p>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+        <div class="border-t-4 border-terracotta pt-5">
+          <p class="font-display uppercase text-lg leading-none">Xinlan</p>
+          <p class="text-ink/50 text-[10px] tracking-[0.2em] uppercase mt-2">Research · Cultural Lead</p>
+        </div>
+        <div class="border-t-4 border-gold pt-5">
+          <p class="font-display uppercase text-lg leading-none">Emily S.</p>
+          <p class="text-ink/50 text-[10px] tracking-[0.2em] uppercase mt-2">Venues · Programming</p>
+        </div>
+        <div class="border-t-4 border-deep-blue pt-5">
+          <p class="font-display uppercase text-lg leading-none">Sophia</p>
+          <p class="text-ink/50 text-[10px] tracking-[0.2em] uppercase mt-2">Artist &amp; Genre Research</p>
+        </div>
+        <div class="border-t-4 border-forest pt-5">
+          <p class="font-display uppercase text-lg leading-none">Chanel</p>
+          <p class="text-ink/50 text-[10px] tracking-[0.2em] uppercase mt-2">Calendar &amp; Parades</p>
+        </div>
+        <div class="border-t-4 pt-5" style="border-color:#6B3FA0;">
+          <p class="font-display uppercase text-lg leading-none">Juyeon</p>
+          <p class="text-ink/50 text-[10px] tracking-[0.2em] uppercase mt-2">Tours &amp; Listening Booths</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="bg-cream py-20 md:py-28">
+    <div class="px-6 md:px-12 lg:px-20">
+      <p class="text-ink/50 text-xs tracking-[0.25em] uppercase font-semibold mb-3">Partners &amp; Collaborators</p>
+      <h2 class="font-display uppercase text-4xl md:text-6xl leading-none mb-14">Built Together.</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div>
+          <p class="text-terracotta text-[11px] tracking-[0.22em] uppercase font-bold mb-4 pb-2 border-b border-terracotta">Media</p>
+          <ul class="space-y-2 text-ink/80 text-sm">
+            <li class="font-semibold">KCRW</li>
+            <li class="font-semibold">LA Times</li>
+            <li class="font-semibold">LAist</li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-gold text-[11px] tracking-[0.22em] uppercase font-bold mb-4 pb-2 border-b border-gold">Government</p>
+          <ul class="space-y-2 text-ink/80 text-sm">
+            <li class="font-semibold">LA Department of Cultural Affairs</li>
+            <li class="font-semibold">LA Metro</li>
+            <li class="font-semibold">LA28 Organizing Committee</li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-deep-blue text-[11px] tracking-[0.22em] uppercase font-bold mb-4 pb-2 border-b border-deep-blue">Technology</p>
+          <ul class="space-y-2 text-ink/80 text-sm">
+            <li class="font-semibold">Spotify</li>
+            <li class="font-semibold">Google Maps</li>
+            <li class="font-semibold">T-Mobile</li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-forest text-[11px] tracking-[0.22em] uppercase font-bold mb-4 pb-2 border-b border-forest">Community</p>
+          <ul class="space-y-2 text-ink/80 text-sm">
+            <li class="font-semibold">Leimert Park Village</li>
+            <li class="font-semibold">East LA Community Corporation</li>
+            <li class="font-semibold">Neighborhood Cultural Centers</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-terracotta text-white py-20 md:py-24 relative overflow-hidden">
+    <div class="absolute inset-0 grid-texture pointer-events-none opacity-40"></div>
+    <div class="relative px-6 md:px-12 lg:px-20 flex flex-col md:flex-row md:items-center md:justify-between gap-10">
+      <h2 class="font-display uppercase text-4xl md:text-6xl leading-[0.95]">Want The<br/>Full Story?</h2>
+      <div class="flex flex-wrap gap-4">
+        <a href="mission.html" class="inline-flex items-center gap-3 bg-white text-terracotta px-7 py-4 text-sm font-bold uppercase tracking-[0.2em] hover:bg-ink hover:text-white transition">Our Mission →</a>
+        <a href="press.html" class="inline-flex items-center gap-3 border-2 border-white text-white px-7 py-4 text-sm font-bold uppercase tracking-[0.2em] hover:bg-white hover:text-terracotta transition">Press &amp; Research</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-ink text-white py-16 md:py-20">
+    <div class="px-6 md:px-12 lg:px-20 grid grid-cols-1 md:grid-cols-2 gap-12">
+      <div>
+        <h3 class="font-display uppercase text-4xl md:text-5xl leading-none mb-5">Heard in LA</h3>
+        <p class="text-white/60 text-sm tracking-wide">A Cultural Olympiad Project · LA28 · 2028</p>
+      </div>
+      <div class="grid grid-cols-2 gap-x-8 gap-y-3 text-sm font-semibold uppercase tracking-[0.18em]">
+        <a href="map.html" class="hover:text-terracotta transition">Explore</a>
+        <a href="events.html" class="hover:text-terracotta transition">Events</a>
+        <a href="about.html" class="hover:text-terracotta transition">About</a>
+        <a href="mission.html" class="hover:text-terracotta transition">Our Mission</a>
+        <a href="faq.html" class="hover:text-terracotta transition">FAQ</a>
+        <a href="press.html" class="hover:text-terracotta transition">Press</a>
+        <a href="contact.html" class="hover:text-terracotta transition">Contact</a>
+      </div>
+    </div>
+    <div class="border-t border-white/15 mt-14 pt-6 px-6 md:px-12 lg:px-20">
+      <p class="text-white/40 text-xs tracking-[0.2em] uppercase">© 2028 Heard in LA · LA28 Cultural Olympiad</p>
+    </div>
+  </footer>
+
+  <script src="player.js" defer></script>
+</body>
+</html>
